@@ -1,0 +1,221 @@
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#e50914">
+<link rel="icon" href="icon.svg">
+<script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
+<!DOCTYPE html>
+<html lang="ha">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lovely Movie</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#0f1117;--c:#1a1d26;--p:#e50914;--t:#f3f4f6;--m:#9ca3af;--g:#10b981;--y:#f59e0b;--b:#2d3240}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+body{background:var(--bg);color:var(--t);padding-bottom:30px}
+header{background:#141720;border-bottom:1px solid var(--b);padding:12px 14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;position:sticky;top:0;z-index:9}
+.logo{font-size:1.25rem;font-weight:800;color:var(--p)}.logo span{color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.btn,.cat{padding:8px 11px;border-radius:8px;border:1px solid var(--b);background:var(--c);color:var(--t);cursor:pointer;font-weight:600;font-size:.82rem;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.bp{background:var(--p);border-color:var(--p);color:#fff}.bg{background:var(--g);color:#052e16;border:0}.by{background:var(--y);color:#1f1600;border:0}.sm{padding:5px 9px;font-size:.76rem}
+.cat{border-radius:99px;color:var(--m)}.cat.on{background:#fff;color:#000}
+.wrap{max-width:1000px;margin:auto;padding:14px}
+.box{background:var(--c);border:1px solid var(--b);border-radius:10px;padding:12px;margin-bottom:12px}
+.msg{padding:9px 12px;border-radius:8px;font-size:.84rem;font-weight:700;margin-bottom:10px;text-align:center}
+.bdg{padding:4px 9px;border-radius:99px;font-size:.74rem;font-weight:700;display:inline-block}
+.ok{background:rgba(16,185,129,.2);color:var(--g)}.no{background:rgba(229,9,20,.2);color:#f87171}.wt{background:rgba(245,158,11,.2);color:var(--y)}.bc{background:rgba(255,255,255,.1)}
+.dbox{padding:10px 12px;border-radius:8px;font-size:.84rem;font-weight:700;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+input{width:100%;padding:10px;border-radius:8px;border:1px solid var(--b);background:var(--bg);color:#fff;font-size:.92rem;margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:12px;margin-top:12px}
+.card{background:var(--c);border:1px solid var(--b);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.pos{height:125px;background:linear-gradient(135deg,#2b102f,#162238);display:flex;align-items:center;justify-content:center;font-size:2rem;position:relative;overflow:hidden}
+.pos img{width:100%;height:100%;object-fit:cover}
+.num{position:absolute;top:6px;left:6px;background:rgba(0,0,0,.78);padding:2px 7px;border-radius:6px;font-size:.72rem;font-weight:700}
+.inf{padding:11px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pkgs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.pk{padding:9px;border-radius:8px;border:1px solid var(--b);background:var(--bg);color:#fff;cursor:pointer;text-align:center;font-size:.8rem}
+.pk.on{border-color:var(--g);background:rgba(16,185,129,.15)}
+.mod{display:none;position:fixed;inset:0;background:rgba(0,0,0,.86);z-index:99;align-items:center;justify-content:center;padding:12px}
+.mod.on{display:flex}.mc{background:var(--c);border:1px solid var(--b);border-radius:12px;width:100%;max-width:560px;padding:15px;max-height:90vh;overflow-y:auto}
+.bank{background:var(--bg);border:1px solid var(--b);border-radius:10px;padding:12px;margin:10px 0;text-align:left;line-height:1.7}
+video{width:100%;border-radius:8px;background:#000;max-height:340px}.hide{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">LOVELY<span>MOVIE</span></div>
+  <div class="row">
+    <button class="btn sm" id="langBtn" onclick="togLang()">🌐 Yare: HA</button>
+    <a class="btn sm bg" href="https://wa.me/2349061501099" target="_blank">💬 WhatsApp</a>
+    <button class="btn sm" onclick="init(true)">🔄</button>
+  </div>
+</header>
+<div class="wrap">
+  <div id="msg" class="msg hide"></div>
+  <div id="daysBanner" class="dbox wt"><span>👋 Lovely Movie</span><b>₦250 – ₦1,000</b></div>
+  <div id="guestCard" class="box" style="text-align:center">
+    <p id="gTxt" style="margin-bottom:10px;font-size:.9rem"></p>
+    <div class="row"><button class="btn bp" id="gReg" style="flex:1" onclick="openAuth('reg')"></button><button class="btn" id="gLog" style="flex:1" onclick="openAuth('login')"></button></div>
+  </div>
+  <div id="userBox" class="box row hide" style="justify-content:space-between">
+    <div><b id="uName"></b> <span id="uBad" class="bdg"></span><br><small id="uLim" style="color:var(--m)"></small></div>
+    <div class="row"><button class="btn by sm" id="uUpg" onclick="openPay(500)"></button><button class="btn sm" id="uOut" onclick="logout()"></button></div>
+  </div>
+  <input id="q" oninput="rM()" style="margin-bottom:10px">
+  <div class="row" id="cats">
+    <button class="cat on" id="cAll" onclick="setC('All',this)"></button>
+    <button class="cat" onclick="setC('Hausa Movies',this)">Hausa Movies</button>
+    <button class="cat" onclick="setC('English Movies',this)">English Movies</button>
+    <button class="cat" onclick="setC('Drama',this)">Drama</button>
+    <button class="cat" onclick="setC('Series',this)">Series</button>
+  </div>
+  <div class="grid" id="mGrid"><p style="color:var(--m)">...</p></div>
+</div>
+<div class="mod" id="wMod"><div class="mc">
+  <div class="row" style="justify-content:space-between;margin-bottom:10px"><h3 id="wTit"></h3><button class="btn sm" id="clsBtn" onclick="clsW()"></button></div>
+  <div id="vBox"><video id="plr" controls playsinline></video><div id="ytBox" class="hide"></div><div id="vErr" class="msg hide" style="margin-top:8px"></div><p id="wDes" style="margin-top:8px;color:var(--m);font-size:.9rem"></p></div>
+  <div id="pBox" class="hide" style="text-align:center;padding:6px">
+    <p id="payMsg" style="margin-bottom:6px"></p>
+    <div class="pkgs" id="pkgBtns">
+      <button class="pk on" onclick="selPkg(250,this)"><b>1 Wk: ₦250</b><br><small>25 Movies (7d)</small></button>
+      <button class="pk" onclick="selPkg(500,this)"><b>2 Wks: ₦500</b><br><small>50 Movies (14d)</small></button>
+      <button class="pk" onclick="selPkg(750,this)"><b>3 Wks: ₦750</b><br><small>75 Movies (21d)</small></button>
+      <button class="pk" onclick="selPkg(1000,this)"><b>4 Wks: ₦1,000</b><br><small>100 Movies (30d)</small></button>
+    </div>
+    <div class="bank"><div>🏦 <b>Bank:</b> Paga Bank</div><div class="row" style="justify-content:space-between"><span>💳 <b>Acc No:</b> 0547408886</span><button class="btn sm" onclick="cpAcc()">Copy</button></div><div>👤 <b>Name:</b> Mustafa Yusif</div></div>
+    <div id="pMsg" class="msg hide"></div>
+    <button class="btn bg" id="paidBtn" style="width:100%" onclick="reqPay()"></button>
+    <div id="waFall" class="hide" style="margin-top:10px"><a id="waBtn" href="#" target="_blank" class="btn bp" style="width:100%">💬 WhatsApp (09061501099)</a></div>
+  </div>
+</div></div>
+<div class="mod" id="aMod"><div class="mc" style="max-width:380px">
+  <div class="row" style="justify-content:space-between;margin-bottom:10px"><h3 id="aTit"></h3><button class="btn sm" onclick="$('aMod').classList.remove('on')">✕</button></div>
+  <div class="row" style="margin-bottom:10px"><button class="btn sm bp" id="tabReg" style="flex:1" onclick="setMode('reg')"></button><button class="btn sm" id="tabLog" style="flex:1" onclick="setMode('login')"></button><button class="btn sm" id="tabFor" style="flex:1" onclick="setMode('forgot')"></button></div>
+  <div id="nameWrap"><label id="nLbl"></label><input id="aName"></div>
+  <label style="display:block;margin-top:8px" id="cLbl"></label><input id="aCont" autocapitalize="none" autocomplete="off">
+  <div id="emailWrap"><label style="display:block;margin-top:8px">Email</label><input type="email" id="aEmail" autocapitalize="none" autocomplete="off"></div>
+  <label style="display:block;margin-top:8px" id="pLbl"></label><input type="password" id="aPin" autocapitalize="none" autocomplete="off">
+  <div id="authMsg" class="msg hide" style="margin-top:10px;margin-bottom:0"></div>
+  <button class="btn bp" id="aSubmit" style="width:100%;margin-top:12px" onclick="doAuth()"></button>
+  <a id="forWa" class="btn bg sm hide" style="width:100%;margin-top:8px" href="https://wa.me/2349061501099?text=Assalamu%20alaikum%20Admin,%20na%20manta%20password%20dina" target="_blank">💬 WhatsApp Admin</a>
+</div></div>
+<script>
+const SB_URL="https://bixkxmxuixdfpnrqrfye.supabase.co",SB_KEY="sb_publishable_EdwLbz5N4rybcbaytfX_qg_mIAvH41B",WA="2349061501099";
+const sb=window.supabase?window.supabase.createClient(SB_URL,SB_KEY):null;
+const $=i=>document.getElementById(i);
+const esc=s=>String(s||"").replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const T={
+  ha:{lb:"🌐 Yare: HA",gt:"Yi rajista ko shiga don kallon fina-finai (25–100):",reg:"📝 Sabon Rajista",log:"🔑 Shiga",upg:"⬆️ Ƙara Kuɗi",out:"Fita",srch:"🔍 Nemi fim...",all:"Duka",cls:"✕ Rufe",paid:"✅ Na Tura Kuɗin (Tafi WhatsApp)",ban0:"👋 Yi Rajista don kallon fina-finai",dRem:"⏳ Sauran Kwanaki:",day:"Kwana",w3:"⚠️ Kwanaki sun yi ƙasa da 3! Biya",exp:"Wa'adinka ya ƙare!",nop:"Ba ka biya ba",wt:"⏳ Ana tantance",pay:"Biya Kuɗi",wBtn:"▶ Kalli Fim",lBtn:"🔐 Shiga Ka Kalla",pBtn:"🔒 Biya Ka Kalla",uBtn:"⬆️ Ƙara Kuɗi",nof:"Ba a sami fim ba.",nl:"Cikakken Suna",cl:"Lambar Waya",cl2:"Waya ko Email",pl:"Password (4+)",pl2:"Sabon Password (4+)",tR:"Rajista",tL:"Shiga",tF:"Manta?",fB:"Sauya Password",sv:"⬇️ Ajiye Ba Data",svd:"✓ Offline",vErr:"❌ Bidiyon bai buɗe ba! Tabbatar .MP4 ne ko duba Data."},
+  en:{lb:"🌐 Lang: EN",gt:"Register or login to watch movies (25–100):",reg:"📝 Register",log:"🔑 Login",upg:"⬆️ Upgrade",out:"Logout",srch:"🔍 Search movies...",all:"All",cls:"✕ Close",paid:"✅ I Have Paid (WhatsApp)",ban0:"👋 Register to watch movies",dRem:"⏳ Days Left:",day:"Days",w3:"⚠️ Less than 3 days left! Renew",exp:"Expired!",nop:"Not subscribed",wt:"⏳ Verifying",pay:"Pay Now",wBtn:"▶ Watch",lBtn:"🔐 Login",pBtn:"🔒 Subscribe",uBtn:"⬆️ Upgrade",nof:"No movies.",nl:"Full Name",cl:"Phone",cl2:"Phone or Email",pl:"Password (4+)",pl2:"New Password (4+)",tR:"Register",tL:"Login",tF:"Forgot?",fB:"Reset",sv:"⬇️ Save Offline",svd:"✓ Offline",vErr:"❌ Video failed! Ensure .MP4 format and internet."}
+};
+let lang=(()=>{try{return localStorage.getItem("lm_lang")||"ha"}catch(e){return"ha"}})();
+const tx=k=>T[lang][k]||T.ha[k];
+let movies=[],user=null,pinSaved="",cat="All",authMode="reg",chosenPkg=250,mT=null,odb=null,offIds=new Set(),curBlob=null;
+try{const rq=indexedDB.open("lmOff",1);rq.onupgradeneeded=e=>e.target.result.createObjectStore("m");rq.onsuccess=e=>{odb=e.target.result;chkOff()}}catch(e){}
+function chkOff(){if(!odb)return;try{const q=odb.transaction("m","readonly").objectStore("m").getAllKeys();q.onsuccess=()=>{offIds=new Set((q.result||[]).map(Number));rM()}}catch(e){}}
+function togLang(){lang=lang==="ha"?"en":"ha";try{localStorage.setItem("lm_lang",lang)}catch(e){}applyLang();rU()}
+function applyLang(){
+  $("langBtn").textContent=tx("lb");$("gTxt").textContent=tx("gt");$("gReg").textContent=tx("reg");$("gLog").textContent=tx("log");
+  $("uUpg").textContent=tx("upg");$("uOut").textContent=tx("out");$("q").placeholder=tx("srch");$("cAll").textContent=tx("all");
+  $("clsBtn").textContent=tx("cls");$("paidBtn").textContent=tx("paid");$("nLbl").textContent=tx("nl");
+  $("tabReg").textContent=tx("tR");$("tabLog").textContent=tx("tL");$("tabFor").textContent=tx("tF");setMode(authMode);
+}
+function say(t,tp="no",b="msg"){const el=$(b);el.className="msg "+tp;el.textContent=t;el.classList.remove("hide");if(b==="msg"){clearTimeout(mT);mT=setTimeout(()=>el.classList.add("hide"),5000)}}
+const dLeft=()=>user&&user.expires_at?Math.max(0,Math.ceil((user.expires_at-Date.now())/86400000)):0;
+const isPaid=()=>dLeft()>0;
+$("plr").onerror=()=>say(tx("vErr"),"no","vErr");
+function ytId(u){const m=String(u||"").match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/);return m?m[1]:""}
+const ldJ=(k,df)=>{try{const s=localStorage.getItem(k);return s?JSON.parse(s):df}catch(e){return df}};
+const svJ=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+async function init(manual=false){
+  const cachedM=ldJ("lm2_mov",[]),cachedU=ldJ("lm2_usr",null),sv=ldJ("lm2_sess",null);
+  if(cachedM.length)movies=cachedM; if(cachedU)user=cachedU; if(sv)pinSaved=sv.pin;
+  rU();
+  if(!sb)return;
+  try{
+    const mRes=await sb.from("movies").select("*").order("id",{ascending:true});
+    if(mRes.data){movies=mRes.data;for(let i=0;i<movies.length;i++)movies[i]._n=i+1;svJ("lm2_mov",movies)}
+    if(sv){const uR=await sb.rpc("cust_act",{p_act:"me",p_d:{id:sv.id,p:sv.pin}});if(uR.data&&uR.data.ok){user=uR.data.user;svJ("lm2_usr",user)}else{user=null;localStorage.removeItem("lm2_sess");localStorage.removeItem("lm2_usr")}}
+    rU();if(manual)say("✓ An sabunta!","ok");
+  }catch(e){if(manual)say("⚡ Offline Mode: Ajiyayyun fina-finai ne kawai za su yi.","wt")}
+}
+function rU(){
+  const bn=$("daysBanner");
+  if(!user){$("userBox").classList.add("hide");$("guestCard").classList.remove("hide");bn.className="dbox wt";bn.innerHTML="<span>"+tx("ban0")+"</span><b>₦250 – ₦1,000</b>"}
+  else{
+    $("userBox").classList.remove("hide");$("guestCard").classList.add("hide");$("uName").textContent=user.name;
+    const d=dLeft(),bd=$("uBad"),lim=Number(user.max_movies)||0;
+    $("uLim").textContent=d>0?("₦"+user.pkg_price+" • "+lim+" Movies"):"No active plan";
+    if(d>=3){bn.className="dbox ok";bn.innerHTML="<span>"+tx("dRem")+"</span><b>"+d+" "+tx("day")+"</b>";bd.className="bdg ok";bd.textContent="✓ "+d+"d"}
+    else if(d>0){bn.className="dbox wt";bn.innerHTML="<span>"+tx("w3")+"</span><button class='btn bp sm' onclick='openPay("+(user.pkg_price||250)+")'>"+tx("pay")+" ("+d+"d)</button>";bd.className="bdg wt";bd.textContent="⚠️ "+d+"d"}
+    else{
+      bn.className="dbox no";bn.innerHTML=user.pending_payment?("<span>"+tx("wt")+" ₦"+user.req_pkg+"...</span><b>0d</b>"):("<span>🔒 "+(user.expires_at>0?tx("exp"):tx("nop"))+"</span><button class='btn bp sm' onclick='openPay(250)'>"+tx("pay")+"</button>");
+      bd.className="bdg "+(user.pending_payment?"wt":"no");bd.textContent=user.pending_payment?"⏳ Pending":user.expires_at>0?"🔒 Expired":"✕ Unpaid";
+    }
+  }
+  rM();
+}
+function setC(c,b){cat=c;document.querySelectorAll("#cats .cat").forEach(x=>x.classList.remove("on"));b.classList.add("on");rM()}
+function rM(){
+  const q=$("q").value.trim().toLowerCase(),paid=isPaid(),lim=paid?(Number(user.max_movies)||25):0;
+  const l=movies.filter(m=>(cat==="All"||m.category===cat)&&(m.title.toLowerCase().includes(q)||(m.description||"").toLowerCase().includes(q)));
+  if(!l.length){$("mGrid").innerHTML="<p style='color:var(--m)'>"+tx("nof")+"</p>";return}
+  let h="";
+  for(let i=0;i<l.length;i++){
+    const m=l[i],can=paid&&m._n<=lim,isOff=offIds.has(m.id),isYt=!!ytId(m.video_url);
+    const bt=!user?tx("lBtn"):!paid?tx("pBtn"):can?(tx("wBtn")+" #"+m._n):(tx("uBtn")+" (#"+m._n+")");
+    const im=m.poster_url?("<img src='"+esc(m.poster_url)+"' onerror='this.remove()'>"):"🎬";
+    const offBtn=can&&!isYt?(isOff?("<button class='btn bg sm' onclick='delOff("+m.id+")'>"+tx("svd")+" 🗑️</button>"):("<button class='btn sm' onclick='saveOff("+m.id+",this)'>"+tx("sv")+"</button>")):"";
+    h+="<div class='card'><div class='pos'><span class='num'>#"+m._n+"</span>"+im+"</div><div class='inf'><div><span class='bdg bc'>"+esc(m.category)+"</span></div><b>"+esc(m.title)+"</b><small style='color:var(--m);flex:1'>"+esc(m.description)+"</small><div class='row'><button class='btn "+(can?"bp":paid?"by":"bp")+"' style='flex:1' onclick='watch("+m.id+")'>"+bt+"</button>"+offBtn+"</div></div></div>";
+  }
+  $("mGrid").innerHTML=h;
+}
+async function saveOff(id,btn){
+  const m=movies.find(x=>x.id===id);if(!m||!odb)return;
+  btn.textContent="⏳...";btn.disabled=true;
+  try{
+    const res=await fetch(m.video_url);if(!res.ok)throw 0;
+    const blob=await res.blob();
+    const txD=odb.transaction("m","readwrite");txD.objectStore("m").put(blob,String(id));
+    txD.oncomplete=()=>{offIds.add(id);rM();say("✓ An ajiye! Za ka iya kallonsa ko babu Data.","ok")};
+    txD.onerror=()=>{btn.textContent=tx("sv");btn.disabled=false;say("❌ Waya ta cika.","no")};
+  }catch(e){btn.textContent=tx("sv");btn.disabled=false;say("❌ Ba a iya sauke wannan fim ɗin ba (kunna Data ko duba link).","no")}
+}
+function delOff(id){if(!odb)return;const txD=odb.transaction("m","readwrite");txD.objectStore("m").delete(String(id));txD.oncomplete=()=>{offIds.delete(id);rM()}}
+function watch(id){
+  if(!user){openAuth('reg');return}
+  const m=movies.find(x=>x.id===id);if(!m)return;
+  const paid=isPaid(),lim=paid?(Number(user.max_movies)||25):0;
+  if(paid&&m._n<=lim){
+    $("wTit").textContent="#"+m._n+" "+m.title;$("wMod").classList.add("on");$("pBox").classList.add("hide");$("vBox").classList.remove("hide");$("vErr").classList.add("hide");$("wDes").textContent=m.description||"";
+    const yt=ytId(m.video_url);
+    if(yt){$("plr").classList.add("hide");$("ytBox").classList.remove("hide");$("ytBox").innerHTML="<iframe width='100%' height='260' style='border:0;border-radius:8px' src='https://www.youtube.com/embed/"+yt+"' allowfullscreen></iframe>";return}
+    $("ytBox").classList.add("hide");$("ytBox").innerHTML="";$("plr").classList.remove("hide");
+    if(offIds.has(id)&&odb){
+      const q=odb.transaction("m","readonly").objectStore("m").get(String(id));
+      q.onsuccess=()=>{if(q.result){if(curBlob)URL.revokeObjectURL(curBlob);curBlob=URL.createObjectURL(q.result);$("plr").src=curBlob;$("plr").play().catch(()=>{});return}else{$("plr").src=m.video_url}};
+      q.onerror=()=>{$("plr").src=m.video_url};
+    }else{$("plr").src=m.video_url;$("plr").play().catch(()=>{})}
+  }else{const need=m._n>75?1000:m._n>50?750:m._n>25?500:250;openPay(need,m._n>lim&&paid?("🔒 #"+m._n+" → ₦"+need+"+"):null)}
+}
+function openPay(pk=250,ct=null){
+  if(!user){openAuth('reg');return}
+  $("wTit").textContent="💳 "+tx("pay");$("wMod").classList.add("on");$("vBox").classList.add("hide");$("pBox").classList.remove("hide");$("pMsg").classList.add("hide");$("waFall").classList.add("hide");
+  const btns=$("pkgBtns").querySelectorAll(".pk");selPkg(pk,btns[pk===1000?3:pk===750?2:pk===500?1:0],ct);
+}
+function selPkg(pk,btn,ct=null){
+  chosenPkg=pk;$("pkgBtns").querySelectorAll(".pk").forEach(b=>b.classList.remove("on"));btn.classList.add("on");
+  const d=pk===1000?30:pk===750?21:pk===500?14:7,mc=pk===1000?100:pk===750?75:pk===500?50:25;
+  $("payMsg").innerHTML=ct||("<b>₦"+pk.toLocaleString()+"</b> • "+mc+" Movies • "+d+"d");
+}
+function clsW(){$("plr").pause();$("plr").src="";if(curBlob){URL.revokeObjectURL(curBlob);curBlob=null}$("ytBox").innerHTML="";$("wMod").classList.remove("on")}
+function cpAcc(){if(navigator.clipboard)navigator.clipboard.writeText("0547408886").then(()=>say("✓ Copied: 0547408886","ok","pMsg")).catch(()=>say("0547408886","ok","pMsg"));else say("0547408886","ok","pMsg")}
+async function reqPay(){
+  say("⏳ ...","wt","pMsg");
+  try{const r=await sb.rpc("cust_act",{p_act:"pay",p_d:{id:user.id,p:pinSaved,pkg:chosenPkg}});if(r.data&&r.data.ok){user.pending_payment=true;user.req_pkg=chosenPkg;svJ("lm2_usr",user);rU()}}catch(e){}
+  const url="https://wa.me/"+WA+"?text="+encodeURIComponent("Assalamu alaikum Admin, na tura kudin Lovely Movie (₦"+chosenPkg+").\nName: "+user.name+"\nPhone: "+user.contact+"\nEmail: "+user.email);
+  $("waBtn").href=url;$("waFall").classList.remove("hide");say("✓ "+tx("paid"),"ok","pMsg");window.open(url,"_blank");
+}
+function openAuth(m='reg'){setMode(m);$("aMod").classList.add("on")}
+function setMode(m){
+  authMode=m;$("nameWrap").classList.toggle("hide",m!=="reg");$("emailWrap").classList.toggle("hide",m==="login");$("forWa").classList.toggle("hide",m!=="forgot");
+  $("tabReg").classList.toggle("bp"
