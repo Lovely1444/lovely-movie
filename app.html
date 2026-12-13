@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ha">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KalloFlix</title>
+<style>
+:root{--bg:#0f1117;--c:#1a1d26;--p:#e50914;--t:#f3f4f6;--m:#9ca3af;--g:#10b981;--b:#2d3240}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+body{background:var(--bg);color:var(--t);padding-bottom:30px}
+header{background:#141720;border-bottom:1px solid var(--b);padding:12px 15px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;position:sticky;top:0;z-index:9}
+.logo{font-size:1.3rem;font-weight:800;color:var(--p)}.logo span{color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn,.tab,.cat{padding:8px 12px;border-radius:8px;border:1px solid var(--b);background:var(--c);color:var(--t);cursor:pointer;font-weight:600;font-size:.86rem}
+.tab.on,.bp{background:var(--p);border-color:var(--p);color:#fff}
+.cat{border-radius:99px;color:var(--m)}.cat.on{background:#fff;color:#000}
+.bg{background:var(--g);color:#052e16;border:0}.bd{background:#dc2626;color:#fff;border:0}.sm{padding:5px 9px;font-size:.76rem}
+.wrap{max-width:1000px;margin:auto;padding:14px}
+.box{background:var(--c);border:1px solid var(--b);border-radius:10px;padding:12px;margin-bottom:14px}
+.bdg{padding:3px 8px;border-radius:99px;font-size:.74rem;font-weight:700;display:inline-block}
+.ok{background:rgba(16,185,129,.2);color:var(--g)}.no{background:rgba(229,9,20,.2);color:#f87171}.bc{background:rgba(255,255,255,.1)}
+input,select,textarea{width:100%;padding:9px;border-radius:8px;border:1px solid var(--b);background:var(--bg);color:#fff;font-size:.9rem;margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:14px}
+.card{background:var(--c);border:1px solid var(--b);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.pos{height:120px;background:linear-gradient(135deg,#2b102f,#162238);display:flex;align-items:center;justify-content:center;font-size:2rem;overflow:hidden}
+.pos img{width:100%;height:100%;object-fit:cover}
+.inf{padding:11px;display:flex;flex-direction:column;gap:6px;flex:1}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--c);border:1px solid var(--b);padding:11px;border-radius:10px}.stat small{color:var(--m);display:block}.stat b{font-size:1.4rem}
+table{width:100%;border-collapse:collapse;font-size:.84rem;margin-top:8px}
+th,td{padding:8px;border-bottom:1px solid var(--b);text-align:left}
+.mod{display:none;position:fixed;inset:0;background:rgba(0,0,0,.86);z-index:99;align-items:center;justify-content:center;padding:12px}
+.mod.on{display:flex}.mc{background:var(--c);border:1px solid var(--b);border-radius:12px;width:100%;max-width:600px;padding:14px;max-height:90vh;overflow-y:auto}
+video{width:100%;border-radius:8px;background:#000;max-height:340px}.hide{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">KALLO<span>FLIX</span></div>
+  <div class="row">
+    <button class="tab on" id="tU" onclick="sw('u')">🎬 Kallon Fina-finai</button>
+    <button class="tab" id="tA" onclick="sw('a')">⚙️ Admin</button>
+  </div>
+</header>
+<div class="wrap">
+  <div id="vU">
+    <div class="box row" style="justify-content:space-between">
+      <div class="row"><b>Mai Kallo:</b><select id="uSel" onchange="chgU()" style="width:auto;margin:0"></select><span id="uBad" class="bdg"></span></div>
+      <div class="row"><small style="color:var(--m)">Subscription: <b id="subP" style="color:#fff"></b></small><button class="btn sm" onclick="openR()">+ Sabon Rajista</button></div>
+    </div>
+    <input id="q" placeholder="🔍 Nemi fim (Search)..." oninput="rM()" style="margin-bottom:10px">
+    <div class="row" id="cats">
+      <button class="cat on" onclick="setC('All',this)">Duka</button>
+      <button class="cat" onclick="setC('Hausa Movies',this)">Hausa Movies</button>
+      <button class="cat" onclick="setC('English Movies',this)">English Movies</button>
+      <button class="cat" onclick="setC('Drama',this)">Drama</button>
+      <button class="cat" onclick="setC('Series',this)">Series</button>
+    </div>
+    <div class="grid" id="mGrid"></div>
+  </div>
+  <div id="vA" class="hide">
+    <div class="stats">
+      <div class="stat"><small>Masu Rajista</small><b id="sT">0</b></div>
+      <div class="stat"><small>Sun Biya</small><b id="sP" style="color:var(--g)">0</b></div>
+      <div class="stat"><small>Ba Su Biya Ba</small><b id="sU" style="color:#f87171">0</b></div>
+      <div class="stat"><small>Fina-finai</small><b id="sM">0</b></div>
+    </div>
+    <div class="box"><h3>💳 Canza Kuɗin Subscription</h3><div class="row" style="margin-top:8px"><input type="number" id="pIn" style="width:140px;margin:0" min="0"><button class="btn bp" onclick="updP()">Ajiye Farashi</button></div></div>
+    <div class="box">
+      <h3 id="fTit">➕ Saka Sabon Fim</h3><input type="hidden" id="eId">
+      <label>Sunan Fim</label><input id="mT" placeholder="Misali: Juyin Sarauta">
+      <label style="display:block;margin-top:6px">Rukuni</label><select id="mC"><option>Hausa Movies</option><option>English Movies</option><option>Drama</option><option>Series</option></select>
+      <label style="display:block;margin-top:6px">Link na Bidiyo (MP4 - bar fanko don gwaji)</label><input id="mV">
+      <label style="display:block;margin-top:6px">Link na Hoto (Poster - ba dole ba)</label><input id="mP">
+      <label style="display:block;margin-top:6px">Bayani</label><textarea id="mD" rows="2"></textarea>
+      <div class="row" style="margin-top:10px"><button class="btn bp" id="sBtn" onclick="saveM()">Saka Sabon Fim</button><button class="btn hide" id="cBtn" onclick="rstM()">Soke</button></div>
+    </div>
+    <div class="box" style="overflow-x:auto"><h3>🎞️ Fina-finai</h3><table><thead><tr><th>Suna</th><th>Rukuni</th><th>Aiki</th></tr></thead><tbody id="aMov"></tbody></table></div>
+    <div class="box" style="overflow-x:auto"><h3>👥 Masu Rajista</h3>
+      <div class="row" style="margin:8px 0"><button class="cat on" onclick="setUF('all',this)">Duka</button><button class="cat" onclick="setUF('paid',this)">Sun Biya</button><button class="cat" onclick="setUF('unpaid',this)">Ba Su Biya Ba</button></div>
+      <table><thead><tr><th>Suna</th><th>Waya/Imel</th><th>Matsayi</th><th>Aiki</th></tr></thead><tbody id="aUsr"></tbody></table>
+    </div>
+  </div>
+</div>
+<div class="mod" id="wMod"><div class="mc">
+  <div class="row" style="justify-content:space-between;margin-bottom:10px"><h3 id="wTit"></h3><button class="btn sm" onclick="clsW()">✕ Rufe</button></div>
+  <div id="vBox"><video id="plr" controls playsinline></video><p id="wDes" style="margin-top:8px;color:var(--m);font-size:.9rem"></p></div>
+  <div id="pBox" class="hide" style="text-align:center;padding:16px"><p style="margin-bottom:8px">🔒 Ba ka biya <b>Subscription</b> ba.</p><p style="color:var(--m);margin-bottom:12px">Biya <b id="payP" style="color:#fff"></b> don kallo.</p><button class="btn bg" onclick="payNow()">💳 Biya Kuɗi Yanzu (Gwaji)</button></div>
+</div></div>
+<div class="mod" id="rMod"><div class="mc" style="max-width:360px">
+  <div class="row" style="justify-content:space-between;margin-bottom:8px"><h3>Sabon Rajista</h3><button class="btn sm" onclick="clsR()">✕</button></div>
+  <label>Suna</label><input id="rN"><label style="display:block;margin-top:6px">Waya / Imel</label><input id="rC">
+  <button class="btn bp" style="width:100%;margin-top:10px" onclick="regU()">Yi Rajista</button>
+</div></div>
+<script>
+const VID="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4";
+const DEF={price:1500,uid:2,movies:[
+  {id:1,t:"Gidan Sarauta",c:"Hausa Movies",d:"Labarin sarauta da soyayya.",v:VID,p:""},
+  {id:2,t:"Shadow Mission",c:"English Movies",d:"Action thriller movie.",v:VID,p:""},
+  {id:3,t:"Kaddara Ta Riga Fata",c:"Drama",d:"Wasan kwaikwayo na iyali.",v:VID,p:""},
+  {id:4,t:"Kano Chronicles (S1)",c:"Series",d:"Shirin zamani mai kayatarwa.",v:VID,p:""}
+],users:[
+  {id:1,n:"Musa Abdullahi",c:"08031112233",paid:true},
+  {id:2,n:"Aisha Bello",c:"08094445566",paid:false},
+  {id:3,n:"Ibrahim Sani",c:"ibrahim@mail.com",paid:true},
+  {id:4,n:"Zainab Umar",c:"08127778899",paid:false}
+]};
+function load(){try{const s=localStorage.getItem("kf2");return s?JSON.parse(s):JSON.parse(JSON.stringify(DEF))}catch(e){return JSON.parse(JSON.stringify(DEF))}}
+function save(){try{localStorage.setItem("kf2",JSON.stringify(st))}catch(e){}}
+let st=load(),cat="All",uf="all",pend=null;
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+function sw(v){$("vU").classList.toggle("hide",v!=="u");$("vA").classList.toggle("hide",v!=="a");$("tU").classList.toggle("on",v==="u");$("tA").classList.toggle("on",v==="a");v==="a"?rA():rU()}
+const curU=()=>st.users.find(u=>u.id===st.uid)||st.users[0];
+function rU(){
+  $("uSel").innerHTML=st.users.map(u=>`<option value="${u.id}" ${u.id===st.uid?"selected":""}>${esc(u.n)}</option>`).join("");
+  const u=curU();$("uBad").className="bdg "+(u.paid?"ok":"no");$("uBad").textContent=u.paid?"✓ Ya Biya":"✕ Bai Biya Ba";
+  $("subP").textContent="₦"+Number(st.price).toLocaleString();rM();
+}
+function chgU(){st.uid=Number($("uSel").value);save();rU()}
+function setC(c,b){cat=c;document.querySelectorAll("#cats .cat").forEach(x=>x.classList.remove("on"));b.classList.add("on");rM()}
+function rM(){
+  const q=$("q").value.trim().toLowerCase();
+  const l=st.movies.filter(m=>(cat==="All"||m.c===cat)&&(m.t.toLowerCase().includes(q)||m.d.toLowerCase().includes(q)));
+  $("mGrid").innerHTML=l.length?l.map(m=>`<div class="card"><div class="pos">${m.p?`<img src="${esc(m.p)}" onerror="this.remove()">`:"🎬"}</div><div class="inf"><div><span class="bdg bc">${esc(m.c)}</span></div><b>${esc(m.t)}</b><small style="color:var(--m);flex:1">${esc(m.d)}</small><button class="btn bp" onclick="watch(${m.id})">▶ Kalli Fim</button></div></div>`).join(""):`<p style="color:var(--m)">Ba a sami fim ba.</p>`;
+}
+function watch(id){
+  const m=st.movies.find(x=>x.id===id);if(!m)return;pend=m;$("wTit").textContent=m.t;$("wMod").classList.add("on");
+  if(curU().paid){$("pBox").classList.add("hide");$("vBox").classList.remove("hide");$("plr").src=m.v||VID;$("wDes").textContent=m.d;$("plr").play().catch(()=>{})}
+  else{$("vBox").classList.add("hide");$("pBox").classList.remove("hide");$("payP").textContent="₦"+Number(st.price).toLocaleString()}
+}
+function payNow(){curU().paid=true;save();rU();if(pend)watch(pend.id)}
+function clsW(){$("plr").pause();$("plr").src="";$("wMod").classList.remove("on")}
+function openR(){$("rMod").classList.add("on")}
+function clsR(){$("rMod").classList.remove("on")}
+function regU(){
+  const n=$("rN").value.trim(),c=$("rC").value.trim();if(!n||!c)return alert("Cike duka.");
+  const id=st.users.length?Math.max(...st.users.map(u=>u.id))+1:1;st.users.push({id,n,c,paid:false});st.uid=id;save();$("rN").value="";$("rC").value="";clsR();rU();
+}
+function rA(){
+  const p=st.users.filter(u=>u.paid).length;$("sT").textContent=st.users.length;$("sP").textContent=p;$("sU").textContent=st.users.length-p;$("sM").textContent=st.movies.length;$("pIn").value=st.price;
+  $("aMov").innerHTML=st.movies.map(m=>`<tr><td><b>${esc(m.t)}</b></td><td>${esc(m.c)}</td><td class="row"><button class="btn sm" onclick="editM(${m.id})">✏️</button><button class="btn bd sm" onclick="delM(${m.id})">🗑️</button></td></tr>`).join("");
+  const ul=st.users.filter(u=>uf==="paid"?u.paid:uf==="unpaid"?!u.paid:true);
+  $("aUsr").innerHTML=ul.map(u=>`<tr><td>${esc(u.n)}</td><td>${esc(u.c)}</td><td><span class="bdg ${u.paid?"ok":"no"}">${u.paid?"Ya Biya":"Bai Biya Ba"}</span></td><td><button class="btn sm" onclick="togP(${u.id})">${u.paid?"Cire":"Tantance"}</button></td></tr>`).join("");
+}
+function updP(){const v=Number($("pIn").value);if(isNaN(v)||v<0)return alert("Farashi bai dace ba.");st.price=v;save();alert("An sauya zuwa ₦"+v.toLocaleString())}
+function saveM(){
+  const id=$("eId").value,t=$("mT").value.trim(),c=$("mC").value,v=$("mV").value.trim()||VID,p=$("mP").value.trim(),d=$("mD").value.trim();
+  if(!t)return alert("Rubuta sunan fim.");
+  if(id){const m=st.movies.find(x=>x.id===Number(id));if(m){m.t=t;m.c=c;m.v=v;m.p=p;m.d=d}}
+  else{const nid=st.movies.length?Math.max(...st.movies.map(x=>x.id))+1:1;st.movies.unshift({id:nid,t,c,v,p,d})}
+  save();rstM();rA();
+}
+function editM(id){
+  const m=st.movies.find(x=>x.id===id);if(!m)return;$("eId").value=m.id;$("mT").value=m.t;$("mC").value=m.c;$("mV").value=m.v;$("mP").value=m.p;$("mD").value=m.d;
+  $("fTit").textContent="✏️ Gyara: "+m.t;$("sBtn").textContent="Ajiye Gyara";$("cBtn").classList.remove("hide");window.scrollTo({top:0,behavior:"smooth"});
+}
+function rstM(){$("eId").value="";$("mT").value="";$("mV").value="";$("mP").value="";$("mD").value="";$("fTit").textContent="➕ Saka Sabon Fim";$("sBtn").textContent="Saka Sabon Fim";$("cBtn").classList.add("hide")}
+function delM(id){if(!confirm("Goge fim?"))return;st.movies=st.movies.filter(m=>m.id!==id);save();rA()}
+function setUF(f,b){uf=f;b.parentElement.querySelectorAll(".cat").forEach(x=>x.classList.remove("on"));b.classList.add("on");rA()}
+function togP(id){const u=st.users.find(x=>x.id===id);if(u){u.paid=!u.paid;save();rA()}}
+rU();
+</script>
+</body>
+</html>
