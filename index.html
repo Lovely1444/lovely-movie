@@ -88,8 +88,8 @@ const SB_URL="https://bixkxmxuixdfpnrqrfye.supabase.co",SB_KEY="sb_publishable_E
 const sb=window.supabase?window.supabase.createClient(SB_URL,SB_KEY):null,$=i=>document.getElementById(i);
 const esc=s=>String(s||"").replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const T={
-  ha:{lb:"🌐 HA",gt:"Yi rajista ko shiga don kallon fina-finai (25–100):",reg:"📝 Rajista",log:"🔑 Shiga",upg:"⬆️ Ƙara Kuɗi",out:"Fita",srch:"🔍 Nemi fim...",all:"Duka",cls:"✕ Rufe",paid:"✅ Na Tura (WhatsApp)",ban0:"👋 Yi Rajista don kallon fina-finai",dRem:"⏳ Sauran Kwanaki:",day:"Kwana",w3:"⚠️ Kwanaki < 3! Biya",exp:"Wa'adi ya ƙare!",nop:"Ba ka biya ba",wt:"⏳ Ana tantance",pay:"Biya",wBtn:"▶ Kalli",lBtn:"🔐 Shiga",pBtn:"🔒 Biya",uBtn:"⬆️ Ƙara",nof:"Babu fim.",nl:"Suna",cl:"Waya",cl2:"Waya/Email",pl:"Password (4+)",pl2:"Sabon Pass (4+)",tR:"Rajista",tL:"Shiga",tF:"Manta?",fB:"Sauya",sv:"⬇️ Offline",svd:"✓ Offline",vErr:"❌ Bidiyon bai buɗe ba (.MP4 ake so)."},
-  en:{lb:"🌐 EN",gt:"Register or login to watch movies (25–100):",reg:"📝 Register",log:"🔑 Login",upg:"⬆️ Upgrade",out:"Logout",srch:"🔍 Search...",all:"All",cls:"✕ Close",paid:"✅ I Paid (WhatsApp)",ban0:"👋 Register to watch movies",dRem:"⏳ Days Left:",day:"Days",w3:"⚠️ < 3 days left! Renew",exp:"Expired!",nop:"Unpaid",wt:"⏳ Verifying",pay:"Pay",wBtn:"▶ Watch",lBtn:"🔐 Login",pBtn:"🔒 Pay",uBtn:"⬆️ Upgrade",nof:"No movies.",nl:"Full Name",cl:"Phone",cl2:"Phone/Email",pl:"Password (4+)",pl2:"New Pass (4+)",tR:"Register",tL:"Login",tF:"Forgot?",fB:"Reset",sv:"⬇️ Offline",svd:"✓ Offline",vErr:"❌ Video failed (.MP4 required)."}
+  ha:{lb:"🌐 HA",gt:"Yi rajista ko shiga don kallon fina-finai (25–100):",reg:"📝 Rajista",log:"🔑 Shiga",upg:"⬆️ Ƙara Kuɗi",out:"Fita",srch:"🔍 Nemi fim...",all:"Duka",cls:"✕ Rufe",paid:"✅ Na Tura (WhatsApp)",ban0:"👋 Yi Rajista don kallon fina-finai",dRem:"⏳ Sauran Kwanaki:",day:"Kwana",w3:"⚠️ Kwanaki < 3! Biya",exp:"Wa'adi ya ƙare!",nop:"Ba ka biya ba",wt:"⏳ Ana tantance",pay:"Biya",wBtn:"▶ Kalli",lBtn:"🔐 Shiga",pBtn:"🔒 Biya",uBtn:"⬆️ Ƙara",nof:"Babu fim.",nl:"Suna",cl:"Waya",cl2:"Waya/Email",pl:"Password (4+)",pl2:"Sabon Pass (4+)",tR:"Rajista",tL:"Shiga",tF:"Manta?",fB:"Sauya",sv:"⬇️ Offline",svd:"✓ Offline",vErr:"❌ Bidiyon bai buɗe ba (.MP4 ko link mai kyau ake so)."},
+  en:{lb:"🌐 EN",gt:"Register or login to watch movies (25–100):",reg:"📝 Register",log:"🔑 Login",upg:"⬆️ Upgrade",out:"Logout",srch:"🔍 Search...",all:"All",cls:"✕ Close",paid:"✅ I Paid (WhatsApp)",ban0:"👋 Register to watch movies",dRem:"⏳ Days Left:",day:"Days",w3:"⚠️ < 3 days left! Renew",exp:"Expired!",nop:"Unpaid",wt:"⏳ Verifying",pay:"Pay",wBtn:"▶ Watch",lBtn:"🔐 Login",pBtn:"🔒 Pay",uBtn:"⬆️ Upgrade",nof:"No movies.",nl:"Full Name",cl:"Phone",cl2:"Phone/Email",pl:"Password (4+)",pl2:"New Pass (4+)",tR:"Register",tL:"Login",tF:"Forgot?",fB:"Reset",sv:"⬇️ Offline",svd:"✓ Offline",vErr:"❌ Video failed (check .MP4 or link)."}
 };
 let lang=(()=>{try{return localStorage.getItem("lm_lang")||"ha"}catch(e){return"ha"}})(),movies=[],user=null,pinSaved="",cat="All",authMode="reg",chosenPkg=250,mT=null,odb=null,offIds=new Set(),curBlob=null;
 const tx=k=>T[lang][k]||T.ha[k];
@@ -100,7 +100,17 @@ function applyLang(){$("langBtn").textContent=tx("lb");$("gTxt").textContent=tx(
 function say(t,tp="no",b="msg"){const el=$(b);el.className="msg "+tp;el.textContent=t;el.classList.remove("hide");if(b==="msg"){clearTimeout(mT);mT=setTimeout(()=>el.classList.add("hide"),5000)}}
 const dLeft=()=>user&&user.expires_at?Math.max(0,Math.ceil((user.expires_at-Date.now())/86400000)):0,isPaid=()=>dLeft()>0;
 $("plr").onerror=()=>say(tx("vErr"),"no","vErr");
-const ytId=u=>{const m=String(u||"").match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/);return m?m[1]:""};
+function getEmb(u){
+  u=String(u||"").trim();
+  let m=u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/);if(m)return"https://www.youtube.com/embed/"+m[1];
+  m=u.match(/tiktok\.com\/@[^/]+\/video\/(\d+)/);if(m)return"https://www.tiktok.com/player/v1/"+m[1];
+  if(u.includes("tiktok.com/player/v1/"))return u;
+  m=u.match(/instagram\.com\/(p|reel|reels|tv)\/([a-zA-Z0-9_-]+)/);if(m)return"https://www.instagram.com/"+(m[1]==="reels"?"reel":m[1])+"/"+m[2]+"/embed/";
+  if(u.includes("facebook.com/")||u.includes("fb.watch"))return"https://www.facebook.com/plugins/video.php?href="+encodeURIComponent(u)+"&show_text=false";
+  m=u.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);if(m)return"https://drive.google.com/file/d/"+m[1]+"/preview";
+  if(u.includes("mediadelivery.net/embed/"))return u;
+  return"";
+}
 const ldJ=(k,df)=>{try{const s=localStorage.getItem(k);return s?JSON.parse(s):df}catch(e){return df}},svJ=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 async function init(man=false){
   const cm=ldJ("lm2_mov",[]),cu=ldJ("lm2_usr",null),sv=ldJ("lm2_sess",null);
@@ -129,7 +139,7 @@ function rM(){
   const q=$("q").value.trim().toLowerCase(),paid=isPaid(),lim=paid?(Number(user.max_movies)||25):0;
   const l=movies.filter(m=>(cat==="All"||m.category===cat)&&(m.title.toLowerCase().includes(q)||(m.description||"").toLowerCase().includes(q)));
   if(!l.length){$("mGrid").innerHTML="<p style='color:var(--m)'>"+tx("nof")+"</p>";return}
-  let h="";for(let i=0;i<l.length;i++){const m=l[i],can=paid&&m._n<=lim,isOff=offIds.has(m.id),isYt=!!ytId(m.video_url),bt=!user?tx("lBtn"):!paid?tx("pBtn"):can?(tx("wBtn")+" #"+m._n):(tx("uBtn")+" (#"+m._n+")"),im=m.poster_url?("<img src='"+esc(m.poster_url)+"' onerror='this.remove()'>"):"🎬",ob=can&&!isYt?(isOff?("<button class='btn bg sm' onclick='delOff("+m.id+")'>"+tx("svd")+" 🗑️</button>"):("<button class='btn sm' onclick='saveOff("+m.id+",this)'>"+tx("sv")+"</button>")):"";h+="<div class='card'><div class='pos'><span class='num'>#"+m._n+"</span>"+im+"</div><div class='inf'><div><span class='bdg bc'>"+esc(m.category)+"</span></div><b>"+esc(m.title)+"</b><small style='color:var(--m);flex:1'>"+esc(m.description)+"</small><div class='row'><button class='btn "+(can?"bp":paid?"by":"bp")+"' style='flex:1' onclick='watch("+m.id+")'>"+bt+"</button>"+ob+"</div></div></div>"}
+  let h="";for(let i=0;i<l.length;i++){const m=l[i],can=paid&&m._n<=lim,isOff=offIds.has(m.id),isEm=!!getEmb(m.video_url),bt=!user?tx("lBtn"):!paid?tx("pBtn"):can?(tx("wBtn")+" #"+m._n):(tx("uBtn")+" (#"+m._n+")"),im=m.poster_url?("<img src='"+esc(m.poster_url)+"' onerror='this.remove()'>"):"🎬",ob=can&&!isEm?(isOff?("<button class='btn bg sm' onclick='delOff("+m.id+")'>"+tx("svd")+" 🗑️</button>"):("<button class='btn sm' onclick='saveOff("+m.id+",this)'>"+tx("sv")+"</button>")):"";h+="<div class='card'><div class='pos'><span class='num'>#"+m._n+"</span>"+im+"</div><div class='inf'><div><span class='bdg bc'>"+esc(m.category)+"</span></div><b>"+esc(m.title)+"</b><small style='color:var(--m);flex:1'>"+esc(m.description)+"</small><div class='row'><button class='btn "+(can?"bp":paid?"by":"bp")+"' style='flex:1' onclick='watch("+m.id+")'>"+bt+"</button>"+ob+"</div></div></div>"}
   $("mGrid").innerHTML=h;
 }
 async function saveOff(id,btn){
@@ -142,7 +152,7 @@ function watch(id){
   if(!user){openAuth('reg');return}const m=movies.find(x=>x.id===id);if(!m)return;const paid=isPaid(),lim=paid?(Number(user.max_movies)||25):0;
   if(paid&&m._n<=lim){
     $("wTit").textContent="#"+m._n+" "+m.title;$("wMod").classList.add("on");$("pBox").classList.add("hide");$("vBox").classList.remove("hide");$("vErr").classList.add("hide");$("wDes").textContent=m.description||"";
-    const yt=ytId(m.video_url);if(yt){$("plr").classList.add("hide");$("ytBox").classList.remove("hide");$("ytBox").innerHTML="<iframe width='100%' height='260' style='border:0;border-radius:8px' src='https://www.youtube.com/embed/"+yt+"' allowfullscreen></iframe>";return}
+    const em=getEmb(m.video_url);if(em){$("plr").classList.add("hide");$("ytBox").classList.remove("hide");$("ytBox").innerHTML="<iframe width='100%' height='380' style='border:0;border-radius:8px;background:#000' src='"+em+"' allowfullscreen allow='autoplay; encrypted-media; picture-in-picture'></iframe>";return}
     $("ytBox").classList.add("hide");$("ytBox").innerHTML="";$("plr").classList.remove("hide");
     if(offIds.has(id)&&odb){const q=odb.transaction("m","readonly").objectStore("m").get(String(id));q.onsuccess=()=>{if(q.result){if(curBlob)URL.revokeObjectURL(curBlob);curBlob=URL.createObjectURL(q.result);$("plr").src=curBlob;$("plr").play().catch(()=>{})}else{$("plr").src=m.video_url}};q.onerror=()=>{$("plr").src=m.video_url}}
     else{$("plr").src=m.video_url;$("plr").play().catch(()=>{})}
