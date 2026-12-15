@@ -41,13 +41,14 @@ video{width:100%;border-radius:8px;background:#000;max-height:340px}.hide{displa
 </style>
 </head>
 <body>
+<div id="wel" onclick="this.remove()" style="position:fixed;inset:0;background:#0f1117;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px"><div style="font-size:2.4rem;font-weight:900;color:#e50914">LOVELY<span style="color:#fff">MOVIE</span></div><p style="font-size:1.25rem;font-weight:700;color:#fff;margin-top:12px">Welcome to Lovely Movie</p><button style="margin-top:20px;padding:10px 24px;border-radius:8px;border:0;background:#e50914;color:#fff;font-weight:700;cursor:pointer">▶ Enter</button></div><script>setTimeout(()=>{const w=document.getElementById("wel");if(w)w.remove()},2200);</script>
 <header>
   <div class="logo">LOVELY<span>MOVIE</span></div>
   <div class="row"><button class="btn sm" id="langBtn" onclick="togLang()">🌐 HA</button><a class="btn sm bg" href="https://wa.me/2349061501099" target="_blank">💬 WhatsApp</a><button class="btn sm" onclick="init(true)">🔄</button></div>
 </header>
 <div class="wrap">
   <div id="msg" class="msg hide"></div>
-  <div id="daysBanner" class="dbox wt"><span>👋 Lovely Movie</span><b>₦250 – ₦1,000</b></div>
+  <div id="daysBanner" class="dbox wt"><span>👋 Welcome to Lovely Movie</span><b>₦250 – ₦1,000</b></div>
   <div id="guestCard" class="box" style="text-align:center">
     <p id="gTxt" style="margin-bottom:10px;font-size:.9rem">Yi rajista ko shiga:</p>
     <div class="row"><button class="btn bp" id="gReg" style="flex:1" onclick="openAuth('reg')">📝 Rajista</button><button class="btn" id="gLog" style="flex:1" onclick="openAuth('login')">🔑 Shiga</button></div>
@@ -88,8 +89,8 @@ const SB_URL="https://bixkxmxuixdfpnrqrfye.supabase.co",SB_KEY="sb_publishable_E
 const sb=window.supabase?window.supabase.createClient(SB_URL,SB_KEY):null,$=i=>document.getElementById(i);
 const esc=s=>String(s||"").replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const T={
-  ha:{lb:"🌐 HA",gt:"Yi rajista ko shiga don kallon fina-finai (25–100):",reg:"📝 Rajista",log:"🔑 Shiga",upg:"⬆️ Ƙara Kuɗi",out:"Fita",srch:"🔍 Nemi fim...",all:"Duka",cls:"✕ Rufe",paid:"✅ Na Tura (WhatsApp)",ban0:"👋 Yi Rajista don kallon fina-finai",dRem:"⏳ Sauran Kwanaki:",day:"Kwana",w3:"⚠️ Kwanaki < 3! Biya",exp:"Wa'adi ya ƙare!",nop:"Ba ka biya ba",wt:"⏳ Ana tantance",pay:"Biya",wBtn:"▶ Kalli",lBtn:"🔐 Shiga",pBtn:"🔒 Biya",uBtn:"⬆️ Ƙara",nof:"Babu fim.",nl:"Suna",cl:"Waya",cl2:"Waya/Email",pl:"Password (4+)",pl2:"Sabon Pass (4+)",tR:"Rajista",tL:"Shiga",tF:"Manta?",fB:"Sauya",sv:"⬇️ Offline",svd:"✓ Offline",vErr:"❌ Bidiyon bai buɗe ba (.MP4 ko link mai kyau ake so)."},
-  en:{lb:"🌐 EN",gt:"Register or login to watch movies (25–100):",reg:"📝 Register",log:"🔑 Login",upg:"⬆️ Upgrade",out:"Logout",srch:"🔍 Search...",all:"All",cls:"✕ Close",paid:"✅ I Paid (WhatsApp)",ban0:"👋 Register to watch movies",dRem:"⏳ Days Left:",day:"Days",w3:"⚠️ < 3 days left! Renew",exp:"Expired!",nop:"Unpaid",wt:"⏳ Verifying",pay:"Pay",wBtn:"▶ Watch",lBtn:"🔐 Login",pBtn:"🔒 Pay",uBtn:"⬆️ Upgrade",nof:"No movies.",nl:"Full Name",cl:"Phone",cl2:"Phone/Email",pl:"Password (4+)",pl2:"New Pass (4+)",tR:"Register",tL:"Login",tF:"Forgot?",fB:"Reset",sv:"⬇️ Offline",svd:"✓ Offline",vErr:"❌ Video failed (check .MP4 or link)."}
+  ha:{lb:"🌐 HA",gt:"Yi rajista ko shiga don kallon fina-finai (25–100):",reg:"📝 Rajista",log:"🔑 Shiga",upg:"⬆️ Ƙara Kuɗi",out:"Fita",srch:"🔍 Nemi fim...",all:"Duka",cls:"✕ Rufe",paid:"✅ Na Tura (WhatsApp)",ban0:"👋 Welcome to Lovely Movie",dRem:"⏳ Sauran Kwanaki:",day:"Kwana",w3:"⚠️ Kwanaki < 3! Biya",exp:"Wa'adi ya ƙare!",nop:"Ba ka biya ba",wt:"⏳ Ana tantance",pay:"Biya",wBtn:"▶ Kalli",lBtn:"🔐 Shiga",pBtn:"🔒 Biya",uBtn:"⬆️ Ƙara",nof:"Babu fim.",nl:"Suna",cl:"Waya",cl2:"Waya/Email",pl:"Password (4+)",pl2:"Sabon Pass (4+)",tR:"Rajista",tL:"Shiga",tF:"Manta?",fB:"Sauya",sv:"⬇️ Offline",svd:"✓ Offline",vErr:"❌ Bidiyon bai buɗe ba (.MP4 ko link mai kyau ake so)."},
+  en:{lb:"🌐 EN",gt:"Register or login to watch movies (25–100):",reg:"📝 Register",log:"🔑 Login",upg:"⬆️ Upgrade",out:"Logout",srch:"🔍 Search...",all:"All",cls:"✕ Close",paid:"✅ I Paid (WhatsApp)",ban0:"👋 Welcome to Lovely Movie",dRem:"⏳ Days Left:",day:"Days",w3:"⚠️ < 3 days left! Renew",exp:"Expired!",nop:"Unpaid",wt:"⏳ Verifying",pay:"Pay",wBtn:"▶ Watch",lBtn:"🔐 Login",pBtn:"🔒 Pay",uBtn:"⬆️ Upgrade",nof:"No movies.",nl:"Full Name",cl:"Phone",cl2:"Phone/Email",pl:"Password (4+)",pl2:"New Pass (4+)",tR:"Register",tL:"Login",tF:"Forgot?",fB:"Reset",sv:"⬇️ Offline",svd:"✓ Offline",vErr:"❌ Video failed (check .MP4 or link)."}
 };
 let lang=(()=>{try{return localStorage.getItem("lm_lang")||"ha"}catch(e){return"ha"}})(),movies=[],user=null,pinSaved="",cat="All",authMode="reg",chosenPkg=250,mT=null,odb=null,offIds=new Set(),curBlob=null;
 const tx=k=>T[lang][k]||T.ha[k];
