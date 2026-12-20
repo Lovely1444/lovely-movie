@@ -66,7 +66,7 @@ video{width:100%;border-radius:8px;background:#000;max-height:340px}.hide{displa
   <div id="vBox"><video id="plr" controls playsinline></video><div id="ytBox" class="hide"></div><div id="vErr" class="msg hide" style="margin-top:8px"></div><p id="wDes" style="margin-top:8px;color:var(--m);font-size:.9rem"></p></div>
   <div id="pBox" class="hide" style="text-align:center;padding:6px">
     <p id="payMsg" style="margin-bottom:6px"></p>
-    <div class="pkgs" id="pkgBtns"><button class="pk on" onclick="selPkg(250,this)"><b>1 Wk: ₦250</b><br><small>25 (7d)</small></button><button class="pk" onclick="selPkg(500,this)"><b>2 Wks: ₦500</b><br><small>50 (14d)</small></button><button class="pk" onclick="selPkg(750,this)"><b>3 Wks: ₦750</b><br><small>75 (21d)</small></button><button class="pk" onclick="selPkg(1000,this)"><b>4 Wks: ₦1,000</b><br><small>100 (30d)</small></button></div>
+    <div class="pkgs" id="pkgBtns"><button class="pk on" onclick="selPkg(250,this)"><b>1 Wk: ₦250</b><br><small>25 (7d)</small></button><button class="pk" onclick="selPkg(500,this)"><b>2 Wks: ₦500</b><br><small>50 (14d)</small></button><button class="pk" onclick="selPkg(750,this)"><b>3 Wks: ₦750</b><br><small>75 (21d)</small></button><button class="pk" onclick="selPkg(1000,this)"><b>4 Wks: ₦1,000</b><br><small>Unlimited (30d)</small></button></div>
     <div class="bank"><div>🏦 <b>Bank:</b> Paga Bank</div><div class="row" style="justify-content:space-between"><span>💳 <b>Acc No:</b> 0547408886</span><button class="btn sm" onclick="cpAcc()">Copy</button></div><div>👤 <b>Name:</b> Mustafa Yusif</div></div>
     <div id="pMsg" class="msg hide"></div>
     <button class="btn bg" id="paidBtn" style="width:100%" onclick="reqPay()">✅ Na Tura (WhatsApp)</button>
@@ -89,8 +89,8 @@ const SB_URL="https://bixkxmxuixdfpnrqrfye.supabase.co",SB_KEY="sb_publishable_E
 const sb=window.supabase?window.supabase.createClient(SB_URL,SB_KEY):null,$=i=>document.getElementById(i);
 const esc=s=>String(s||"").replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const T={
-  ha:{lb:"🌐 HA",gt:"Yi rajista ko shiga don kallon fina-finai (25–100):",reg:"📝 Rajista",log:"🔑 Shiga",upg:"⬆️ Ƙara Kuɗi",out:"Fita",srch:"🔍 Nemi fim...",all:"Duka",cls:"✕ Rufe",paid:"✅ Na Tura (WhatsApp)",ban0:"👋 Welcome to Lovely Movie",dRem:"⏳ Sauran Kwanaki:",day:"Kwana",w3:"⚠️ Kwanaki < 3! Biya",exp:"Wa'adi ya ƙare!",nop:"Ba ka biya ba",wt:"⏳ Ana tantance",pay:"Biya",wBtn:"▶ Kalli",lBtn:"🔐 Shiga",pBtn:"🔒 Biya",uBtn:"⬆️ Ƙara",nof:"Babu fim.",nl:"Suna",cl:"Waya",cl2:"Waya/Email",pl:"Password (4+)",pl2:"Sabon Pass (4+)",tR:"Rajista",tL:"Shiga",tF:"Manta?",fB:"Sauya",sv:"⬇️ Offline",svd:"✓ Offline",vErr:"❌ Bidiyon bai buɗe ba (.MP4 ko link mai kyau ake so)."},
-  en:{lb:"🌐 EN",gt:"Register or login to watch movies (25–100):",reg:"📝 Register",log:"🔑 Login",upg:"⬆️ Upgrade",out:"Logout",srch:"🔍 Search...",all:"All",cls:"✕ Close",paid:"✅ I Paid (WhatsApp)",ban0:"👋 Welcome to Lovely Movie",dRem:"⏳ Days Left:",day:"Days",w3:"⚠️ < 3 days left! Renew",exp:"Expired!",nop:"Unpaid",wt:"⏳ Verifying",pay:"Pay",wBtn:"▶ Watch",lBtn:"🔐 Login",pBtn:"🔒 Pay",uBtn:"⬆️ Upgrade",nof:"No movies.",nl:"Full Name",cl:"Phone",cl2:"Phone/Email",pl:"Password (4+)",pl2:"New Pass (4+)",tR:"Register",tL:"Login",tF:"Forgot?",fB:"Reset",sv:"⬇️ Offline",svd:"✓ Offline",vErr:"❌ Video failed (check .MP4 or link)."}
+  ha:{lb:"🌐 HA",gt:"Yi rajista ko shiga don kallon fina-finai (25 – Unlimited):",reg:"📝 Rajista",log:"🔑 Shiga",upg:"⬆️ Ƙara Kuɗi",out:"Fita",srch:"🔍 Nemi fim...",all:"Duka",cls:"✕ Rufe",paid:"✅ Na Tura (WhatsApp)",ban0:"👋 Welcome to Lovely Movie",dRem:"⏳ Sauran Kwanaki:",day:"Kwana",w3:"⚠️ Kwanaki < 3! Biya",exp:"Wa'adi ya ƙare!",nop:"Ba ka biya ba",wt:"⏳ Ana tantance",pay:"Biya",wBtn:"▶ Kalli",lBtn:"🔐 Shiga",pBtn:"🔒 Biya",uBtn:"⬆️ Ƙara",nof:"Babu fim.",nl:"Suna",cl:"Waya",cl2:"Waya/Email",pl:"Password (4+)",pl2:"Sabon Pass (4+)",tR:"Rajista",tL:"Shiga",tF:"Manta?",fB:"Sauya",sv:"⬇️ Offline",svd:"✓ Offline",vErr:"❌ Bidiyon bai buɗe ba (.MP4 ko link mai kyau ake so)."},
+  en:{lb:"🌐 EN",gt:"Register or login to watch movies (25 – Unlimited):",reg:"📝 Register",log:"🔑 Login",upg:"⬆️ Upgrade",out:"Logout",srch:"🔍 Search...",all:"All",cls:"✕ Close",paid:"✅ I Paid (WhatsApp)",ban0:"👋 Welcome to Lovely Movie",dRem:"⏳ Days Left:",day:"Days",w3:"⚠️ < 3 days left! Renew",exp:"Expired!",nop:"Unpaid",wt:"⏳ Verifying",pay:"Pay",wBtn:"▶ Watch",lBtn:"🔐 Login",pBtn:"🔒 Pay",uBtn:"⬆️ Upgrade",nof:"No movies.",nl:"Full Name",cl:"Phone",cl2:"Phone/Email",pl:"Password (4+)",pl2:"New Pass (4+)",tR:"Register",tL:"Login",tF:"Forgot?",fB:"Reset",sv:"⬇️ Offline",svd:"✓ Offline",vErr:"❌ Video failed (check .MP4 or link)."}
 };
 let lang=(()=>{try{return localStorage.getItem("lm_lang")||"ha"}catch(e){return"ha"}})(),movies=[],user=null,pinSaved="",cat="All",authMode="reg",chosenPkg=250,mT=null,odb=null,offIds=new Set(),curBlob=null;
 const tx=k=>T[lang][k]||T.ha[k];
@@ -128,7 +128,8 @@ function rU(){
   if(!user){$("userBox").classList.add("hide");$("guestCard").classList.remove("hide");bn.className="dbox wt";bn.innerHTML="<span>"+tx("ban0")+"</span><b>₦250–₦1,000</b>"}
   else{
     $("userBox").classList.remove("hide");$("guestCard").classList.add("hide");$("uName").textContent=user.name;
-    const d=dLeft(),bd=$("uBad"),lim=Number(user.max_movies)||0;$("uLim").textContent=d>0?("₦"+user.pkg_price+" • "+lim+" Movies"):"No active plan";
+    const d=dLeft(),bd=$("uBad"),lim=Number(user.max_movies)||0,limT=lim>=999999?"Unlimited":(lim+" Movies");
+    $("uLim").textContent=d>0?("₦"+user.pkg_price+" • "+limT):"No active plan";
     if(d>=3){bn.className="dbox ok";bn.innerHTML="<span>"+tx("dRem")+"</span><b>"+d+" "+tx("day")+"</b>";bd.className="bdg ok";bd.textContent="✓ "+d+"d"}
     else if(d>0){bn.className="dbox wt";bn.innerHTML="<span>"+tx("w3")+"</span><button class='btn bp sm' onclick='openPay("+(user.pkg_price||250)+")'>"+tx("pay")+" ("+d+"d)</button>";bd.className="bdg wt";bd.textContent="⚠️ "+d+"d"}
     else{bn.className="dbox no";bn.innerHTML=user.pending_payment?("<span>"+tx("wt")+" ₦"+user.req_pkg+"...</span><b>0d</b>"):("<span>🔒 "+(user.expires_at>0?tx("exp"):tx("nop"))+"</span><button class='btn bp sm' onclick='openPay(250)'>"+tx("pay")+"</button>");bd.className="bdg "+(user.pending_payment?"wt":"no");bd.textContent=user.pending_payment?"⏳ Pending":user.expires_at>0?"🔒 Expired":"✕ Unpaid"}
@@ -140,7 +141,7 @@ function rM(){
   const q=$("q").value.trim().toLowerCase(),paid=isPaid(),lim=paid?(Number(user.max_movies)||25):0;
   const l=movies.filter(m=>(cat==="All"||m.category===cat)&&(m.title.toLowerCase().includes(q)||(m.description||"").toLowerCase().includes(q)));
   if(!l.length){$("mGrid").innerHTML="<p style='color:var(--m)'>"+tx("nof")+"</p>";return}
-  let h="";for(let i=0;i<l.length;i++){const m=l[i],can=paid&&m._n<=lim,isOff=offIds.has(m.id),isEm=!!getEmb(m.video_url),bt=!user?tx("lBtn"):!paid?tx("pBtn"):can?(tx("wBtn")+" #"+m._n):(tx("uBtn")+" (#"+m._n+")"),im=m.poster_url?("<img src='"+esc(m.poster_url)+"' onerror='this.remove()'>"):"🎬",ob=can&&!isEm?(isOff?("<button class='btn bg sm' onclick='delOff("+m.id+")'>"+tx("svd")+" 🗑️</button>"):("<button class='btn sm' onclick='saveOff("+m.id+",this)'>"+tx("sv")+"</button>")):"";h+="<div class='card'><div class='pos'><span class='num'>#"+m._n+"</span>"+im+"</div><div class='inf'><div><span class='bdg bc'>"+esc(m.category)+"</span></div><b>"+esc(m.title)+"</b><small style='color:var(--m);flex:1'>"+esc(m.description)+"</small><div class='row'><button class='btn "+(can?"bp":paid?"by":"bp")+"' style='flex:1' onclick='watch("+m.id+")'>"+bt+"</button>"+ob+"</div></div></div>"}
+  let h="";for(let i=0;i<l.length;i++){const m=l[i],can=paid&&(lim>=999999||m._n<=lim),isOff=offIds.has(m.id),isEm=!!getEmb(m.video_url),bt=!user?tx("lBtn"):!paid?tx("pBtn"):can?(tx("wBtn")+" #"+m._n):(tx("uBtn")+" (#"+m._n+")"),im=m.poster_url?("<img src='"+esc(m.poster_url)+"' onerror='this.remove()'>"):"🎬",ob=can&&!isEm?(isOff?("<button class='btn bg sm' onclick='delOff("+m.id+")'>"+tx("svd")+" 🗑️</button>"):("<button class='btn sm' onclick='saveOff("+m.id+",this)'>"+tx("sv")+"</button>")):"";h+="<div class='card'><div class='pos'><span class='num'>#"+m._n+"</span>"+im+"</div><div class='inf'><div><span class='bdg bc'>"+esc(m.category)+"</span></div><b>"+esc(m.title)+"</b><small style='color:var(--m);flex:1'>"+esc(m.description)+"</small><div class='row'><button class='btn "+(can?"bp":paid?"by":"bp")+"' style='flex:1' onclick='watch("+m.id+")'>"+bt+"</button>"+ob+"</div></div></div>"}
   $("mGrid").innerHTML=h;
 }
 async function saveOff(id,btn){
@@ -151,7 +152,7 @@ async function saveOff(id,btn){
 function delOff(id){if(!odb)return;const txD=odb.transaction("m","readwrite");txD.objectStore("m").delete(String(id));txD.oncomplete=()=>{offIds.delete(id);rM()}}
 function watch(id){
   if(!user){openAuth('reg');return}const m=movies.find(x=>x.id===id);if(!m)return;const paid=isPaid(),lim=paid?(Number(user.max_movies)||25):0;
-  if(paid&&m._n<=lim){
+  if(paid&&(lim>=999999||m._n<=lim)){
     $("wTit").textContent="#"+m._n+" "+m.title;$("wMod").classList.add("on");$("pBox").classList.add("hide");$("vBox").classList.remove("hide");$("vErr").classList.add("hide");$("wDes").textContent=m.description||"";
     const em=getEmb(m.video_url);if(em){$("plr").classList.add("hide");$("ytBox").classList.remove("hide");$("ytBox").innerHTML="<iframe width='100%' height='380' style='border:0;border-radius:8px;background:#000' src='"+em+"' allowfullscreen allow='autoplay; encrypted-media; picture-in-picture'></iframe>";return}
     $("ytBox").classList.add("hide");$("ytBox").innerHTML="";$("plr").classList.remove("hide");
@@ -160,7 +161,7 @@ function watch(id){
   }else{const need=m._n>75?1000:m._n>50?750:m._n>25?500:250;openPay(need,m._n>lim&&paid?("🔒 #"+m._n+" → ₦"+need+"+"):null)}
 }
 function openPay(pk=250,ct=null){if(!user){openAuth('reg');return}$("wTit").textContent="💳 "+tx("pay");$("wMod").classList.add("on");$("vBox").classList.add("hide");$("pBox").classList.remove("hide");$("pMsg").classList.add("hide");$("waFall").classList.add("hide");const btns=$("pkgBtns").querySelectorAll(".pk");selPkg(pk,btns[pk===1000?3:pk===750?2:pk===500?1:0],ct)}
-function selPkg(pk,btn,ct=null){chosenPkg=pk;$("pkgBtns").querySelectorAll(".pk").forEach(b=>b.classList.remove("on"));btn.classList.add("on");const d=pk===1000?30:pk===750?21:pk===500?14:7,mc=pk===1000?100:pk===750?75:pk===500?50:25;$("payMsg").innerHTML=ct||("<b>₦"+pk.toLocaleString()+"</b> • "+mc+" Movies • "+d+"d")}
+function selPkg(pk,btn,ct=null){chosenPkg=pk;$("pkgBtns").querySelectorAll(".pk").forEach(b=>b.classList.remove("on"));btn.classList.add("on");const d=pk===1000?30:pk===750?21:pk===500?14:7,mc=pk===1000?"Unlimited":pk===750?"75 Movies":pk===500?"50 Movies":"25 Movies";$("payMsg").innerHTML=ct||("<b>₦"+pk.toLocaleString()+"</b> • "+mc+" • "+d+"d")}
 function clsW(){$("plr").pause();$("plr").src="";if(curBlob){URL.revokeObjectURL(curBlob);curBlob=null}$("ytBox").innerHTML="";$("wMod").classList.remove("on")}
 function cpAcc(){if(navigator.clipboard)navigator.clipboard.writeText("0547408886").then(()=>say("✓ Copied: 0547408886","ok","pMsg")).catch(()=>say("0547408886","ok","pMsg"));else say("0547408886","ok","pMsg")}
 async function reqPay(){
