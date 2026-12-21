@@ -90,8 +90,8 @@ video{width:100%;border-radius:8px;background:#000;max-height:340px}.hide{displa
   <div id="authMsg" class="msg hide" style="margin-top:10px;margin-bottom:0"></div>
   <button class="btn bp" id="aSubmit" style="width:100%;margin-top:12px" onclick="doAuth()">Rajista</button>
   <a id="forWa" class="btn bg sm hide" style="width:100%;margin-top:8px" href="https://wa.me/2349061501099?text=Assalamu%20alaikum%20Admin,%20na%20manta%20password%20dina" target="_blank">💬 WhatsApp Admin</a>
-</div></div>accesskey
-  <script>
+</div></div>
+<script>
 const SB_URL="https://bixkxmxuixdfpnrqrfye.supabase.co",SB_KEY="sb_publishable_EdwLbz5N4rybcbaytfX_qg_mIAvH41B",WA="2349061501099";
 const sb=window.supabase?window.supabase.createClient(SB_URL,SB_KEY):null,$=i=>document.getElementById(i);
 const esc=s=>String(s||"").replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -150,9 +150,9 @@ function rU(){
 function setC(c,b){cat=c;document.querySelectorAll("#cats .cat").forEach(x=>x.classList.remove("on"));b.classList.add("on");rM()}
 function rM(){
   const q=$("q").value.trim().toLowerCase(),paid=isPaid(),vip=isVip(),lim=paid?(Number(user.max_movies)||25):0;
-  const l=movies.filter(m=>(cat==="All"||m.category===cat)&&(m.title.toLowerCase().includes(q)||(m.description||"").toLowerCase().includes(q)));
+  const l=movies.filter(m=>((cat==="All"&&m.category!=="VIP Movies")||m.category===cat)&&(m.title.toLowerCase().includes(q)||(m.description||"").toLowerCase().includes(q)));
   if(!l.length){$("mGrid").innerHTML="<p style='color:var(--m)'>"+tx("nof")+"</p>";return}
-  let h="";for(let i=0;i<l.length;i++){const m=l[i],isV=!!m._v,can=isV?vip:(paid&&(lim>=999999||m._n<=lim)),isOff=offIds.has(m.id),isEm=!!getEmb(m.video_url),bt=!user?tx("lBtn"):isV?(vip?("👑 "+tx("wBtn")):tx("vBtn")):!paid?tx("pBtn"):can?(tx("wBtn")+" #"+m._n):(tx("uBtn")+" (#"+m._n+")"),im=m.poster_url?("<img src='"+esc(m.poster_url)+"' onerror='this.remove()'>"):"🎬",ob=can&&!isEm?(isOff?("<button class='btn bg sm' onclick='delOff("+m.id+")'>"+tx("svd")+" 🗑️</button>"):("<button class='btn sm' onclick='saveOff("+m.id+",this)'>"+tx("sv")+"</button>")):"";h+="<div class='card"+(isV?" vc":"")+"'><div class='pos'><span class='num'>"+(isV?"VIP #":"#")+m._n+"</span>"+(isV?"<span class='vtag'>👑 VIP</span>":"")+im+"</div><div class='inf'><div><span class='bdg bc'>"+esc(m.category)+"</span></div><b>"+esc(m.title)+"</b><small style='color:var(--m);flex:1'>"+esc(m.description)+"</small><div class='row'><button class='btn "+(isV?(vip?"by":"by"):can?"bp":paid?"by":"bp")+"' style='flex:1' onclick='watch("+m.id+")'>"+bt+"</button>"+ob+"</div></div></div>"}
+  let h="";for(let i=0;i<l.length;i++){const m=l[i],isV=!!m._v,can=isV?vip:(paid&&(lim>=999999||m._n<=lim)),isOff=offIds.has(m.id),isEm=!!getEmb(m.video_url),bt=!user?tx("lBtn"):isV?(vip?("👑 "+tx("wBtn")):tx("vBtn")):!paid?tx("pBtn"):can?(tx("wBtn")+" #"+m._n):(tx("uBtn")+" (#"+m._n+")"),im=m.poster_url?("<img src='"+esc(m.poster_url)+"' onerror='this.remove()'>"):"🎬",ob=can&&!isEm?(isOff?("<button class='btn bg sm' onclick='delOff("+m.id+")'>"+tx("svd")+" 🗑️</button>"):("<button class='btn sm' onclick='saveOff("+m.id+",this)'>"+tx("sv")+"</button>")):"";h+="<div class='card"+(isV?" vc":"")+"'><div class='pos'><span class='num'>"+(isV?"VIP #":"#")+m._n+"</span>"+(isV?"<span class='vtag'>👑 VIP</span>":"")+im+"</div><div class='inf'><div><span class='bdg bc'>"+esc(m.category)+"</span></div><b>"+esc(m.title)+"</b><small style='color:var(--m);flex:1'>"+esc(m.description)+"</small><div class='row'><button class='btn "+(isV?"by":can?"bp":paid?"by":"bp")+"' style='flex:1' onclick='watch("+m.id+")'>"+bt+"</button>"+ob+"</div></div></div>"}
   $("mGrid").innerHTML=h;
 }
 async function saveOff(id,btn){
