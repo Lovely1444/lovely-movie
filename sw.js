@@ -1,6 +1,6 @@
-const C = "lm-v1";
+const C = "lm-v2";
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(C).then(c => c.addAll(["./", "./index.html", "./manifest.json", "./icon.svg"])));
+  e.waitUntil(caches.open(C).then(c => c.addAll(["./", "./index.html", "./manifest.json", "./logo.png", "./icon.svg"])));
   self.skipWaiting();
 });
 self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
