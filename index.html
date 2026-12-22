@@ -5,7 +5,7 @@
 <title>Lovely Movie</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#e50914">
-<link rel="icon" href="icon.svg">
+<link rel="icon" href="logo.png">
 <script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -13,7 +13,7 @@
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
 body{background:var(--bg);color:var(--t);padding-bottom:30px}
 header{background:#141720;border-bottom:1px solid var(--b);padding:12px 14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;position:sticky;top:0;z-index:9}
-.logo{font-size:1.25rem;font-weight:800;color:var(--p)}.logo span{color:#fff}
+.logo{font-size:1.2rem;font-weight:800;color:var(--p)}.logo span{color:#fff}
 .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .btn,.cat{padding:8px 11px;border-radius:8px;border:1px solid var(--b);background:var(--c);color:var(--t);cursor:pointer;font-weight:600;font-size:.82rem;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 .bp{background:var(--p);border-color:var(--p);color:#fff}.bg{background:var(--g);color:#052e16;border:0}.by{background:var(--y);color:#1f1600;border:0}.sm{padding:5px 9px;font-size:.76rem}
@@ -42,9 +42,9 @@ video{width:100%;border-radius:8px;background:#000;max-height:340px}.hide{displa
 </style>
 </head>
 <body>
-<div id="wel" onclick="this.remove()" style="position:fixed;inset:0;background:#0f1117;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px"><div style="font-size:2.4rem;font-weight:900;color:#e50914">LOVELY<span style="color:#fff">MOVIE</span></div><p style="font-size:1.25rem;font-weight:700;color:#fff;margin-top:12px">Welcome to Lovely Movie</p><button style="margin-top:20px;padding:10px 24px;border-radius:8px;border:0;background:#e50914;color:#fff;font-weight:700;cursor:pointer">▶ Enter</button></div><script>setTimeout(()=>{const w=document.getElementById("wel");if(w)w.remove()},2200);</script>
+<div id="wel" onclick="this.remove()" style="position:fixed;inset:0;background:#0f1117;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px"><img src="logo.png" style="width:120px;height:120px;border-radius:50%;object-fit:cover;margin-bottom:14px;border:3px solid #f59e0b" onerror="this.remove()"><div style="font-size:2.2rem;font-weight:900;color:#e50914">LOVELY<span style="color:#fff">MOVIE</span></div><p style="font-size:1.2rem;font-weight:700;color:#fff;margin-top:10px">Welcome to Lovely Movie</p><button style="margin-top:18px;padding:10px 24px;border-radius:8px;border:0;background:#e50914;color:#fff;font-weight:700;cursor:pointer">▶ Enter</button></div><script>setTimeout(()=>{const w=document.getElementById("wel");if(w)w.remove()},2200);</script>
 <header>
-  <div class="logo">LOVELY<span>MOVIE</span></div>
+  <div class="logo row"><img src="logo.png" style="width:30px;height:30px;border-radius:50%;object-fit:cover;border:1px solid #f59e0b" onerror="this.remove()">LOVELY<span>MOVIE</span></div>
   <div class="row"><button class="btn sm" id="langBtn" onclick="togLang()">🌐 HA</button><a class="btn sm bg" href="https://wa.me/2349061501099" target="_blank">💬 WhatsApp</a><button class="btn sm" onclick="init(true)">🔄</button></div>
 </header>
 <div class="wrap">
